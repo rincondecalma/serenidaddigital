@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rincón de Calma | Serenidad Digital e Inclusión +60</title>
+    <style>
+        /* PALETA DE COLORES NEUROESTÉTICA (Sacada de tu imagen) */
+        :root {
+            --crema: #FFF4D9;
+            --celeste-pastel: #8EC9DC;
+            --verde-salvia: #A9C7A0;
+            --coral: #E88978;
+            --terracota: #C9785D;
+            --amarillo: #FAE68C;
+            --azul-oscuro: #0c5678;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--crema);
+            color: var(--azul-oscuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* BANNER / CABECERA */
+        header {
+            background-color: var(--celeste-pastel);
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 5px solid var(--azul-oscuro);
+        }
+
+        .logo-container {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* AQUI PONES TU IMAGEN DEL LOGO DE PIETRA */
+        .logo-img {
+            width: 100%;
+            height: auto;
+            /* Si no tienes la imagen, se verá este texto temporal: */
+            background-color: var(--blanco); 
+            border-radius: 20px;
+            padding: 10px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin: 10px 0 5px 0;
+            color: var(--azul-oscuro);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: normal;
+            margin: 0;
+            color: var(--blanco);
+            text-shadow: 1px 1px 2px var(--azul-oscuro);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* BOTONERA (GRID) */
+        .botonera {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Colores de botones */
+        .btn-cursos { background-color: var(--verde-salvia); color: white; }
+        .btn-charlas { background-color: var(--coral); color: white; }
+        .btn-notas { background-color: var(--amarillo); color: var(--azul-oscuro); }
+        .btn-email { background-color: var(--terracota); color: white; }
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-video { background-color: var(--celeste-pastel); color: var(--azul-oscuro); }
+        .btn-aula { background-color: #9b59b6; color: white; }
+        .btn-quienes { background-color: var(--azul-oscuro); color: white; }
+
+        /* CAJA DE FRASES ALEATORIAS */
+        .caja-frase {
+            background-color: var(--blanco);
+            border: 2px dashed var(--celeste-pastel);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .frase-texto {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--terracota);
+            min-height: 60px;
+        }
+
+        .btn-frase {
+            background-color: var(--azul-oscuro);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* VENTANA EMERGENTE (MODAL) */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+        }
+
+        .modal-contenido {
+            background-color: var(--crema);
+            margin: 10% auto; 
+            padding: 20px;
+            border: 3px solid var(--azul-oscuro);
+            border-radius: 20px;
+            width: 80%; 
+            max-width: 500px;
+            max-height: 70vh; /* Altura máxima */
+            overflow-y: auto; /* Barra de desplazamiento */
+        }
+
+        .modal-contenido h3 {
+            margin-top: 0;
+            color: var(--azul-oscuro);
+            text-align: center;
+        }
+
+        .lista-cursos {
+            list-style: none;
+            padding: 0;
+        }
+
+        .lista-cursos li {
+            margin-bottom: 10px;
+        }
+
+        .lista-cursos a {
+            display: block;
+            background-color: var(--blanco);
+            padding: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--azul-oscuro);
+            border: 1px solid var(--celeste-pastel);
+            transition: background 0.2s;
+        }
+
+        .lista-cursos a:hover {
+            background-color: var(--celeste-pastel);
+            color: white;
+        }
+
+        .cerrar-modal {
+            color: var(--coral);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .cerrar-modal:hover {
+            color: red;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <!-- Si la imagen NO está en una carpeta llamada 'imagenes', cambia el src="" por solo el nombre del archivo -->
+            <img src="imagenes/bannercompletoColor.png" class="logo-img" alt="Logo Rincón de Calma">
+        </div>
+         <!-- <h1>Rincón de Calma</h1>
+        <h2>Serenidad digital e inclusión +60</h2>-->
+    </header>
+
+    <main>
+        <div class="botonera">
+            <!-- Botón Cursos (Abre el modal) -->
+            <button class="btn btn-cursos" onclick="abrirModal()">📚 Cursos Disponibles</button>
+            
+            <!-- Otros Botones -->
+            <a href="#" class="btn btn-charlas">🎤 Charlas y Seminarios</a>
+            <a href="#" class="btn btn-notas">📝 Notas y Artículos</a>
+            <a href="mailto:gabrielaradiantecreatividad@gmail.com" class="btn btn-email">✉️ Enviar Email</a>
+            <a href="https://wa.me/5491100000000" target="_blank" class="btn btn-whatsapp">📱 WhatsApp</a>
+            <a href="#" class="btn btn-video">💻 Videollamadas</a>
+            <a href="#" class="btn btn-aula">🏫 Aula Virtual</a>
+            <a href="#" class="btn btn-quienes">💖 Quiénes Somos</a>
+        </div>
+
+        <!-- Caja de Frases Motivadoras -->
+        <div class="caja-frase">
+            <div class="frase-texto" id="textoFrase">Presioná el botón para encontrar un momento de calma.</div>
+            <button class="btn-frase" onclick="generarFrase()">✨ Frase para tu día ✨</button>
+        </div>
+    </main>
+
+    <!-- MODAL DE CURSOS -->
+    <div id="modalCursos" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            <h3>Nuestros Cursos</h3>
+            <ul class="lista-cursos">
+                <!-- Aca podes agregar los cursos que quieras -->
+                <li><a href="curso-psicociberseguridad.html">🛡️ Psicociberseguridad +60</a></li>
+                <li><a href="curso-alfabetizacion.html">📱 Alfabetización Tecnológica</a></li>
+                <li><a href="curso-redes.html">🌐 Administración de Redes Básica</a></li>
+                <li><a href="curso-espiritual.html">🧬 Biología como Sistema Informático (Borrador)</a></li>
+            </ul>
+            <p style="text-align: center; font-size: 0.9rem; color: var(--terracota);">
+                *Hacé clic en un curso para ver la información completa.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Rincón de Calma. En memoria de Pietra, mi michi cuántica. 🐾</p>
+        <p>Diseño y desarrollo: Gabriela Radiante</p>
+    </footer>
+
+    <!-- SCRIPTS (JavaScript) -->
+    <script>
+        // 1. FUNCION PARA EL MODAL DE CURSOS
+        function abrirModal() {
+            document.getElementById("modalCursos").style.display = "block";
+        }
+
+        function cerrarModal() {
+            document.getElementById("modalCursos").style.display = "none";
+        }
+
+        // Cerrar modal si se hace clic afuera de la caja
+        window.onclick = function(event) {
+            var modal = document.getElementById("modalCursos");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // 2. FUNCION PARA LAS FRASES MOTIVADORAS
+        const frases = [
+            "La calma es el refugio donde tu mente se reconecta.",
+            "Escribí tu próximo capítulo, sin miedo.",
+            "Cada pequeño paso cuenta. Hoy brillás.",
+            "El amor es la única salida posible.",
+            "Respirá. El tigre duerme, vos estás a salvo.",
+            "Las palabras que escribís son semillas de tu futuro.",
+            "Ideas claras, mente en calma."
+        ];
+
+        function generarFrase() {
+            const indiceAleatorio = Math.floor(Math.random() * frases.length);
+            document.getElementById("textoFrase").innerText = '"' + frases[indiceAleatorio] + '"';
+        }
+    </script>
+
+</body>
+</html>
